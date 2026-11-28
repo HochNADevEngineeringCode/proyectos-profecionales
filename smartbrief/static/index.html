@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartBrief — Claridad en segundos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Barra lateral limpia -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="logo-mark">S</div>
+          <div>
+            <h1>SmartBrief</h1>
+            <span id="modeIndicator" class="mode-tag">Conectando...</span>
+          </div>
+        </div>
+
+        <button id="newNoteBtn" class="new-btn">+ Nuevo análisis</button>
+
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Buscar notas..." />
+        </div>
+
+        <div class="filters" id="priorityFilters">
+          <button class="filter-btn active" data-priority="Todas">Todas</button>
+          <button class="filter-btn" data-priority="Alta">Alta</button>
+          <button class="filter-btn" data-priority="Media">Media</button>
+          <button class="filter-btn" data-priority="Baja">Baja</button>
+        </div>
+      </div>
+
+      <div class="history-section">
+        <p class="section-label">HISTORIAL RECIENTE</p>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </aside>
+
+    <!-- Espacio de trabajo central con aire -->
+    <main class="workspace">
+      <header class="workspace-header">
+        <h2>Ordena tus ideas en segundos</h2>
+        <p>Pega correos largos, notas de reunión o mensajes sueltos para extraer un resumen claro y tareas accionables.</p>
+      </header>
+
+      <section class="editor-card">
+        <textarea id="rawText" rows="6" placeholder="Escribe o pega aquí el texto que quieres organizar..."></textarea>
+        <div class="editor-footer">
+          <button type="button" id="sampleBtn" class="ghost-btn">Cargar texto de ejemplo</button>
+          <button type="button" id="analyzeBtn" class="primary-btn">Estructurar texto</button>
+        </div>
+      </section>
+
+      <!-- Estado de carga suave -->
+      <section id="skeletonState" class="result-grid hidden">
+        <div class="card">
+          <div class="sk-line sk-short"></div>
+          <div class="sk-line"></div>
+          <div class="sk-line sk-med"></div>
+        </div>
+        <div class="card">
+          <div class="sk-line sk-short"></div>
+          <div class="sk-line"></div>
+          <div class="sk-line"></div>
+          <div class="sk-line sk-med"></div>
+        </div>
+      </section>
+
+      <!-- Resultado estructurado -->
+      <section id="resultState" class="result-grid hidden">
+        <article class="card summary-card">
+          <div class="card-meta">
+            <span id="resPriority" class="badge">Media</span>
+            <span id="resDeadline" class="deadline">Sin fecha</span>
+          </div>
+          <h3 id="resTitle">Título del análisis</h3>
+          <p id="resSummary" class="summary-text"></p>
+        </article>
+
+        <article class="card tasks-card">
+          <div class="card-meta">
+            <h4>Plan de acción</h4>
+            <span id="taskCounter" class="counter">0/0</span>
+          </div>
+          <ul id="resTasks" class="checklist"></ul>
+        </article>
+      </section>
+    </main>
+    <footer class="app-footer">
+     <span>Hoch [N.A] · SmartBrief</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -65,7 +65,7 @@ const PASOS = [
             <div class="field-grid">
                 <div class="field-group full-width">
                     <label class="field-label" for="input-nombre">Nombre y Apellido *</label>
-                    <input type="text" id="input-nombre" class="field-input" placeholder="Ej: Nahuel Hochnadel" value="${escaparAttr(estadoCV.nombreApellido)}" required>
+                    <input type="text" id="input-nombre" class="field-input" placeholder="Ej: Angel Nahuel Hochnadel" value="${escaparAttr(estadoCV.nombreApellido)}" required>
                 </div>
 
                 <div class="field-group">
@@ -75,12 +75,12 @@ const PASOS = [
 
                 <div class="field-group">
                     <label class="field-label" for="input-telefono">Teléfono / WhatsApp</label>
-                    <input type="text" id="input-telefono" class="field-input" placeholder="Ej: +54 343 534-9146" value="${escaparAttr(estadoCV.telefono)}">
+                    <input type="text" id="input-telefono" class="field-input" placeholder="Ej: +54 5 11 1234-5678" value="${escaparAttr(estadoCV.telefono)}">
                 </div>
 
                 <div class="field-group full-width">
                     <label class="field-label" for="input-localidad">Localidad / Provincia / País</label>
-                    <input type="text" id="input-localidad" class="field-input" placeholder="Ej: Entre Ríos, Argentina" value="${escaparAttr(estadoCV.localidad)}">
+                    <input type="text" id="input-localidad" class="field-input" placeholder="Ej: Buenos Aires, Argentina" value="${escaparAttr(estadoCV.localidad)}">
                 </div>
 
                 <div class="field-group">
