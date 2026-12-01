@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQLMind — Generador de Consultas SQL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="6" rx="7" ry="3" />
+            <path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" />
+            <path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">SQLMind</div>
+          <p class="brand-sub">Lenguaje natural a SQL</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Navegación principal">
+        <button type="button" class="nav-item active" data-target="sec-consulta">
+          <span>Generador</span>
+        </button>
+        <button type="button" class="nav-item" data-target="sec-guia">
+          <span>Cómo funciona</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Sin base de datos local</div>
+        <p>Escribe cualquier pregunta y obtén tu consulta <code>SELECT</code> lista para adaptar.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>SQLMind Activo</span>
+        </div>
+      </header>
+
+      <section id="sec-consulta" class="hero-section">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>Escribe tu pregunta y obtén tu consulta SQL <span class="highlight">al instante</span></h1>
+            <p class="hero-sub">Transforma cualquier consulta en lenguaje natural a un <code>SELECT</code> limpio con SQLMind.</p>
+          </div>
+          <div class="assistant-badge-box" aria-hidden="true">
+            <div class="bubble">¡Hola! Soy SQLMind, ¿qué consulta armamos hoy?</div>
+            <div class="db-mini-stack">Marcador: name_de_tu_tabla</div>
+          </div>
+        </div>
+
+        <form id="query-form" class="search-form">
+          <div class="search-bar-card">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="question-input"
+              type="text"
+              placeholder="Ej.: ¿Qué películas se crearon en el año 2000?"
+              autocomplete="off"
+              required
+            />
+            <button type="button" id="clear-btn" class="btn-clear">Limpiar</button>
+            <button type="submit" id="submit-btn" class="btn-primary">Generar SQL</button>
+          </div>
+
+          <div class="table-context-box">
+            <label for="table-input" class="table-context-label">
+              Nombre de tu tabla o base de datos (opcional)
+            </label>
+            <input
+              id="table-input"
+              type="text"
+              placeholder="Si lo dejas vacío se usará: name_de_tu_tabla"
+              autocomplete="off"
+            />
+          </div>
+        </form>
+
+        <div class="examples-row" id="sample-queries">
+          <span class="examples-label">⚡ Ejemplos rápidos:</span>
+          <button type="button" class="chip" data-q="¿Qué películas se crearon en el año 2000?">Películas del 2000</button>
+          <button type="button" class="chip" data-q="Mostrar todos los clientes registrados ordenados por nombre">Clientes ordenados</button>
+          <button type="button" class="chip" data-q="¿Cuál es el total de ventas de este mes?">Total de ventas</button>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <article id="sec-guia" class="panel-card">
+          <h2 class="panel-title">✨ ¿Cómo funciona?</h2>
+          <ol class="steps-list">
+            <li>
+              <span class="step-num n1">1</span>
+              <div>
+                <strong>Escribe cualquier pregunta</strong>
+                <p>Pide lo que necesitas buscar o filtrar en lenguaje natural.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num n2">2</span>
+              <div>
+                <strong>Indica tu tabla (opcional)</strong>
+                <p>Si no pones nada, se usará <code>name_de_tu_tabla</code>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num n3">3</span>
+              <div>
+                <strong>Copia y adapta el SQL</strong>
+                <p>Obtén la consulta <code>SELECT</code> lista para probar en tu BD.</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <article class="panel-card result-panel" id="result-card">
+          <div class="result-header">
+            <h2 class="panel-title">🧾 Consulta SQL generada</h2>
+            <div class="result-badges">
+              <span id="engine-tag" class="pill-ok">Listo para generar</span>
+              <span id="table-badge" class="muted-text">Tabla: name_de_tu_tabla</span>
+            </div>
+          </div>
+
+          <div class="sql-box">
+            <div class="sql-box-top">
+              <span>💻 Código SQL resultante:</span>
+              <button type="button" id="copy-sql-btn" class="btn-ghost">Copiar SQL</button>
+            </div>
+            <pre><code id="sql-output">-- Escribe una pregunta arriba y presiona "Generar SQL".</code></pre>
+          </div>
+
+          <p id="note-output" class="muted-text">
+            Consejo: si indicas el nombre de tu tabla abajo del buscador, SQLMind lo tomará como contexto.
+          </p>
+        </article>
+      </section>
+
+      <footer class="features-strip">
+        <div>⚡ <strong>Traducción rápida</strong></div>
+        <div>🛡️ <strong>Solo consultas SELECT</strong></div>
+        <div>🧩 <strong>Con o sin nombre de tabla</strong></div>
+        <div>💡 <strong>Ideal para aprender SQL</strong></div>
+      </footer>
+
+      <div class="watermark-footer" aria-hidden="true">Hoch [N.A]</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
