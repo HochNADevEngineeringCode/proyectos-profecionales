@@ -1,13 +1,26 @@
-# Text-to-SQL — Buscador en Lenguaje Natural sobre SQLite
+# SQLMind — Generador de Consultas SQL con IA
 
-Aplicación web en desarrollo que traduce preguntas en lenguaje natural a consultas `SELECT` sobre una base de datos SQLite y muestra los resultados en pantalla.
+Aplicación web educativa que transforma preguntas en lenguaje natural en consultas `SELECT` limpias y seguras, ideal para quienes están aprendiendo SQL o necesitan estructurar consultas rápidamente sin depender de una base de datos conectada.
 
-## Estructura
-- `db_init.py`: crea la tabla `gastos` e inserta datos iniciales de ejemplo.
-- `sql_engine.py`: valida que solo se ejecuten consultas `SELECT` y traduce preguntas usando Gemini (`GEMINI_API_KEY`) o un fallback local.
-- `app.py`: servidor HTTP en Python con endpoints `/api/query` y `/api/gastos`.
-- `static/`: interfaz web (`index.html`, `style.css`, `app.js`).
+![Vista principal de SQLMind](vista.jpg)
 
-## Ejecución local
-```bash
-python app.py
+## Características principales
+
+- **Traducción de lenguaje natural a SQL:** convierte preguntas libres en consultas `SELECT` estándar utilizando la **API de Gemini** (`gemini-2.5-flash`), con respaldo local automático si no se configura una API key.
+- **Contexto de tabla opcional:** permite indicar el nombre de tu tabla o base de datos; si se deja vacío, utiliza automáticamente el marcador `name_de_tu_tabla`.
+- **Arquitectura sin estado (Stateless):** no requiere bases de datos locales ni archivos `.db`, facilitando su despliegue en servidores gratuitos como Render.
+- **Seguridad en consultas:** valida que únicamente se generen sentencias de lectura (`SELECT` / `WITH`), bloqueando comandos de modificación o borrado (`INSERT`, `UPDATE`, `DELETE`, `DROP`, `ALTER`, etc.).
+- **Interfaz moderna y responsiva:** diseño claro con ejemplos rápidos, explicación paso a paso y botón para copiar la consulta SQL generada en un clic.
+
+## Estructura del proyecto
+
+```text
+SQLMind/
+├── app.py              # Servidor HTTP en Python (librería estándar)
+├── sql_engine.py       # Motor de traducción natural a SQL, sanitización y conexión con Gemini API
+├── README.md           # Documentación del proyecto
+├── vista.jpg           # Imagen de portada
+└── static/
+    ├── index.html      # Interfaz principal de SQLMind
+    ├── style.css       # Estilos responsivos
+    └── app.js          # Lógica del cliente y comunicación con /api/query
